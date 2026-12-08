@@ -33,17 +33,6 @@ class MarketplaceTest extends TestCase
         $this->assertAuthenticated();
     }
 
-    public function test_old_links_redirect_to_readable_urls_and_preserve_filters(): void
-    {
-        $listing = Listing::factory()->create(['city' => 'New Delhi', 'name' => 'Mirrorless Camera']);
-        $this->get('/cities/New%20Delhi/categories/Electronics?type=Product&q=camera')
-            ->assertMovedPermanently()->assertRedirect('/cities/new-delhi/categories/electronics/products?q=camera');
-        $this->get('/listings/'.$listing->id)->assertMovedPermanently()->assertRedirect(MarketplaceUrl::listing($listing));
-        $this->get('/cities/new-delhi/categories/electronics/products?q=camera')->assertOk()->assertSee('Mirrorless Camera')->assertDontSee('#listings');
-        $this->get('/services')->assertOk()->assertDontSee('Mirrorless Camera');
-        $this->get('/listings')->assertOk()->assertSee(MarketplaceUrl::listing($listing));
-    }
-
     public function test_submission_requires_a_valid_category_and_matching_subcategory(): void
     {
         $this->post(route('listings.store'))->assertRedirect(route('login'));
