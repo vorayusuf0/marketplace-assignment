@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@yield('title','Local marketplace') · Nearby</title><link rel="stylesheet" href="{{ asset('market.css') }}"></head><body>@include('icons')
+<header><div class="shell top"><a href="{{ route('home') }}" class="brand" aria-label="Nearby home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#14634e"/><path d="M9 16l9-8 9 8v11h-7v-8h-4v8H9z" fill="#fff"/><circle cx="27" cy="9" r="4" fill="#ffc478"/></svg>nearby<span>.</span></a>
+<a class="navlink" href="{{ route('listings.index') }}">Marketplace</a>
+<div class="actions">@auth<form method="post" action="{{ route('logout') }}">@csrf<button class="plain">Log out</button></form>@else<a class="plain" href="{{ route('login') }}">Log in</a>@endauth<a class="button" href="{{ route('listings.create') }}">@include('icon',['icon'=>'plus']) Post a listing</a></div></div></header>
+<main class="shell">@if(session('status'))<p role="status" class="notice">{{ session('status') }}</p>@endif @yield('content')</main>
+<footer class="shell"><a class="footbrand" href="{{ route('home') }}">nearby.</a><span>Local marketplace</span></footer></body></html>
